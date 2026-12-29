@@ -339,6 +339,67 @@ export class MemoryRegistry {
     }
   }
 
+  private backgroundPreloadStarted = false;
+
+  /**
+   * Quietly preloads all configured photographs in small batches (2 at a time)
+   * so Memory Lane reveals appear instantaneously without blocking startup.
+   */
+  public preloadAllQuietly(concurrency = 2): void {
+    if (this.backgroundPreloadStarted || typeof window === 'undefined' || typeof Image === 'undefined') {
+      return;
+    }
+    this.backgroundPreloadStarted = true;
+
+    const queue = this.orderedMemories
+      .map((m) => m.id)
+      .filter((id) => Boolean(this.getEffectiveImageSrc(id)));
+    let cursor = 0;
+
+    const pump = () => {
+      if (cursor >= queue.length) return;
+      const id = queue[cursor++];
+      const src = this.getEffectiveImageSrc(id);
+      if (!src) {
+        pump();
+        return;
+      }
+      const existing = this.records[id];
+      if (existing?.status === 'loaded') {
+        pump();
+        return;
+      }
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        if (this.getEffectiveImageSrc(id) === src) {
+          const w = img.naturalWidth || 1;
+          const h = img.naturalHeight || 1;
+          this.records[id] = {
+            ...this.records[id],
+            status: 'loaded',
+            naturalWidth: w,
+            naturalHeight: h,
+            naturalAspectRatio: w / h,
+            errorMessage: undefined,
+          };
+          this.emit();
+        }
+        pump();
+      };
+      img.onerror = () => {
+        // Keep silent during background warmup so PhotoReveal can still retry on arrival
+        pump();
+      };
+      img.src = src;
+    };
+
+    const workers = Math.max(1, Math.min(concurrency, queue.length));
+    for (let i = 0; i < workers; i += 1) {
+      pump();
+    }
+  }
+
   public markRevealed(memoryId: string): void {
     if (!this.byId.has(memoryId)) return;
     const already = this.revealedIds.has(memoryId);

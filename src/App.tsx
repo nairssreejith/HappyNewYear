@@ -18,6 +18,7 @@ import { TopBar } from './components/TopBar';
 import { WebGLFallback } from './components/WebGLFallback';
 import { WishingTreeHUD } from './components/WishingTreeHUD';
 import { experienceController } from './controller/ExperienceController';
+import { memoryRegistry } from './controller/MemoryRegistry';
 import { useFinaleState } from './controller/FinaleController';
 import { useFunZoneState } from './controller/FunZoneController';
 import { useWishingTreeState } from './controller/WishingTreeController';
@@ -32,10 +33,14 @@ export default function App() {
   const wishingTree = useWishingTreeState();
   const finale = useFinaleState();
 
-  // Boot loading lifecycle once on mount
+  // Boot loading lifecycle once on mount and gently warm photo cache in background
   useEffect(() => {
     experienceController.startBootstrap();
+    const preloadTimer = window.setTimeout(() => {
+      memoryRegistry.preloadAllQuietly(2);
+    }, 600);
     return () => {
+      window.clearTimeout(preloadTimer);
       // Do not dispose singleton controller in React StrictMode double-invoke;
       // audio safely unlocks only on user gesture.
     };
