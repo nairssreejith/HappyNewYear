@@ -6,8 +6,7 @@ import type { ExperienceConfig } from '../types/experience';
  * Replace `photo.src` and `soundtrack.url` with real hosted paths
  * once exported assets are placed inside `/public/assets/...`.
  * Sreejith and Aswathy use the exact approved transparent 2.5D cartoon sprites
- * stored in `private-assets/characters/sreejith.png` and `aswathy.png`
- * and served exclusively via auth-protected `/api/media/characters/*`.
+ * stored in `public/assets/characters/sreejith.png` and `aswathy.png`.
  */
 export const EXPERIENCE_CONFIG: ExperienceConfig = {
   meta: {
@@ -57,10 +56,10 @@ export const EXPERIENCE_CONFIG: ExperienceConfig = {
       id: 'sreejith',
       displayName: 'Sreejith',
       roleLabel: 'Companion Lead',
-      referencePhotoUrl: '/api/media/characters/sreejith.png',
-      modelUrl: '/api/media/characters/sreejith.png',
-      runtimePath: '/api/media/characters/sreejith.png',
-      expectedPath: 'private-assets/characters/sreejith.png',
+      referencePhotoUrl: '/assets/characters/sreejith.png',
+      modelUrl: '/assets/characters/sreejith.png',
+      runtimePath: '/assets/characters/sreejith.png',
+      expectedPath: 'public/assets/characters/sreejith.png',
       laneOffset: -0.68,
       scale: 1,
       targetHeightMeters: 1.74,
@@ -89,10 +88,10 @@ export const EXPERIENCE_CONFIG: ExperienceConfig = {
       id: 'aswathy',
       displayName: 'Aswathy',
       roleLabel: 'Journey Guest',
-      referencePhotoUrl: '/api/media/characters/aswathy.png',
-      modelUrl: '/api/media/characters/aswathy.png',
-      runtimePath: '/api/media/characters/aswathy.png',
-      expectedPath: 'private-assets/characters/aswathy.png',
+      referencePhotoUrl: '/assets/characters/aswathy.png',
+      modelUrl: '/assets/characters/aswathy.png',
+      runtimePath: '/assets/characters/aswathy.png',
+      expectedPath: 'public/assets/characters/aswathy.png',
       laneOffset: 0.68,
       scale: 1,
       targetHeightMeters: 1.63,

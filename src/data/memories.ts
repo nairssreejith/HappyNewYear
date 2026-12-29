@@ -58,8 +58,7 @@ export const ALL_FRAME_TYPES: MemoryFrameType[] = [
 /**
  * Centralized data-driven memories configuration (18 slots across 5 chapters).
  *
- * All 18 photographs are stored in `private-assets/photos/aswathy-01.jpg` … `aswathy-18.jpg`
- * and served exclusively to authenticated sessions via `/api/media/photos/*`
+ * All 18 photographs are served from `public/assets/photos/aswathy-01.jpg` … `aswathy-18.jpg`
  * (ordered chronologically from Jan 2026 through Dec 2026 across all 5 story chapters,
  * showcasing all 6 animated reveal frame styles).
  */
@@ -67,8 +66,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   // ── Zone 01: Forest Entrance (2 active + 1 open slot) ────────────────────
   {
     id: 'mem-01',
-    imageSrc: '/api/media/photos/aswathy-01.jpg',
-    expectedPath: 'private-assets/photos/aswathy-01.jpg',
+    imageSrc: '/assets/photos/aswathy-01.jpg',
+    expectedPath: 'public/assets/photos/aswathy-01.jpg',
     displayOrder: 1,
     chapterId: 'forest-entrance',
     caption: 'Starting the year in bright sunlight and shades — the effortless mood that kicked off 2026.',
@@ -84,8 +83,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-02',
-    imageSrc: '/api/media/photos/aswathy-02.jpg',
-    expectedPath: 'private-assets/photos/aswathy-02.jpg',
+    imageSrc: '/assets/photos/aswathy-02.jpg',
+    expectedPath: 'public/assets/photos/aswathy-02.jpg',
     displayOrder: 2,
     chapterId: 'forest-entrance',
     caption: 'Easy laughter beside calm turquoise water — a snapshot that feels warm every time you look back.',
@@ -103,8 +102,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   // ── Zone 02: Memory Pathway (2 active + 2 open slots) ────────────────────
   {
     id: 'mem-03',
-    imageSrc: '/api/media/photos/aswathy-03.jpg',
-    expectedPath: 'private-assets/photos/aswathy-03.jpg',
+    imageSrc: '/assets/photos/aswathy-03.jpg',
+    expectedPath: 'public/assets/photos/aswathy-03.jpg',
     displayOrder: 3,
     chapterId: 'memory-pathway',
     caption: 'Unrushed afternoon light and a carefree pause — the exact kind of day worth keeping in a bubble.',
@@ -120,8 +119,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-04',
-    imageSrc: '/api/media/photos/aswathy-04.jpg',
-    expectedPath: 'private-assets/photos/aswathy-04.jpg',
+    imageSrc: '/assets/photos/aswathy-04.jpg',
+    expectedPath: 'public/assets/photos/aswathy-04.jpg',
     displayOrder: 4,
     chapterId: 'memory-pathway',
     caption: 'Soft evening glow, quiet grace, and the kind of warmth that makes lantern light look right at home.',
@@ -139,8 +138,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   // ── Zone 03: Magical Playground (2 active + 2 open slots) ────────────────
   {
     id: 'mem-05',
-    imageSrc: '/api/media/photos/aswathy-05.jpg',
-    expectedPath: 'private-assets/photos/aswathy-05.jpg',
+    imageSrc: '/assets/photos/aswathy-05.jpg',
+    expectedPath: 'public/assets/photos/aswathy-05.jpg',
     displayOrder: 5,
     chapterId: 'magical-playground',
     caption: 'Vibrant colors framed by sunlit green leaves — a page straight out of the best part of the year.',
@@ -156,8 +155,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-06',
-    imageSrc: '/api/media/photos/aswathy-06.jpg',
-    expectedPath: 'private-assets/photos/aswathy-06.jpg',
+    imageSrc: '/assets/photos/aswathy-06.jpg',
+    expectedPath: 'public/assets/photos/aswathy-06.jpg',
     displayOrder: 6,
     chapterId: 'magical-playground',
     caption: 'Golden warmth by the water and a smile that outshines every sunset reflection behind it.',
@@ -175,8 +174,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   // ── Zone 04: Wishing Tree Clearing (2 active + 2 open slots) ─────────────
   {
     id: 'mem-07',
-    imageSrc: '/api/media/photos/aswathy-07.jpg',
-    expectedPath: 'private-assets/photos/aswathy-07.jpg',
+    imageSrc: '/assets/photos/aswathy-07.jpg',
+    expectedPath: 'public/assets/photos/aswathy-07.jpg',
     displayOrder: 7,
     chapterId: 'wishing-tree',
     caption: 'Calm horizons and quiet confidence — a favorite keepsake tucked safe inside the treasure chest.',
@@ -192,8 +191,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-08',
-    imageSrc: '/api/media/photos/aswathy-08.jpg',
-    expectedPath: 'private-assets/photos/aswathy-08.jpg',
+    imageSrc: '/assets/photos/aswathy-08.jpg',
+    expectedPath: 'public/assets/photos/aswathy-08.jpg',
     displayOrder: 8,
     chapterId: 'wishing-tree',
     caption: 'Poised, kind, and effortlessly bright — even an ordinary day indoors deserves a golden frame.',
@@ -211,8 +210,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   // ── Zone 05: Starlight Overlook Finale (1 active + 2 open slots) ─────────
   {
     id: 'mem-09',
-    imageSrc: '/api/media/photos/aswathy-09.jpg',
-    expectedPath: 'private-assets/photos/aswathy-09.jpg',
+    imageSrc: '/assets/photos/aswathy-09.jpg',
+    expectedPath: 'public/assets/photos/aswathy-09.jpg',
     displayOrder: 9,
     chapterId: 'fireworks-overlook',
     caption: 'Pausing for the small wonders — wishing you a 2027 filled with peace, bloom, and bright new days.',
@@ -230,8 +229,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   // ── Additional 2026 Photographs 10–17 (distributed across all 5 zones) ───
   {
     id: 'mem-10',
-    imageSrc: '/api/media/photos/aswathy-10.jpg',
-    expectedPath: 'private-assets/photos/aswathy-10.jpg',
+    imageSrc: '/assets/photos/aswathy-10.jpg',
+    expectedPath: 'public/assets/photos/aswathy-10.jpg',
     displayOrder: 10,
     chapterId: 'forest-entrance',
     caption: 'Salt air, curling waves, and that calm half-smile catching the sea breeze.',
@@ -247,8 +246,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-11',
-    imageSrc: '/api/media/photos/aswathy-11.jpg?v=2',
-    expectedPath: 'private-assets/photos/aswathy-11.jpg',
+    imageSrc: '/assets/photos/aswathy-11.jpg?v=2',
+    expectedPath: 'public/assets/photos/aswathy-11.jpg',
     displayOrder: 11,
     chapterId: 'memory-pathway',
     caption: 'Owning it in Technopark — glowing right alongside the warm evening lights in royal blue and gold.',
@@ -264,8 +263,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-12',
-    imageSrc: '/api/media/photos/aswathy-12.jpg',
-    expectedPath: 'private-assets/photos/aswathy-12.jpg',
+    imageSrc: '/assets/photos/aswathy-12.jpg',
+    expectedPath: 'public/assets/photos/aswathy-12.jpg',
     displayOrder: 12,
     chapterId: 'wishing-tree',
     caption: 'White, gold, and jasmine flowers — glowing like a page straight out of a storybook celebration.',
@@ -281,8 +280,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-13',
-    imageSrc: '/api/media/photos/aswathy-13.jpg',
-    expectedPath: 'private-assets/photos/aswathy-13.jpg',
+    imageSrc: '/assets/photos/aswathy-13.jpg',
+    expectedPath: 'public/assets/photos/aswathy-13.jpg',
     displayOrder: 13,
     chapterId: 'fireworks-overlook',
     caption: 'Right beside you for the festive smiles — my favorite frame from the whole walk together.',
@@ -298,8 +297,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-14',
-    imageSrc: '/api/media/photos/aswathy-14.jpg',
-    expectedPath: 'private-assets/photos/aswathy-14.jpg',
+    imageSrc: '/assets/photos/aswathy-14.jpg',
+    expectedPath: 'public/assets/photos/aswathy-14.jpg',
     displayOrder: 14,
     chapterId: 'wishing-tree',
     caption: 'Holding a strand of fairy lights beneath the night tree — practically made for the Wishing Tree clearing.',
@@ -315,8 +314,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-15',
-    imageSrc: '/api/media/photos/aswathy-15.jpg',
-    expectedPath: 'private-assets/photos/aswathy-15.jpg',
+    imageSrc: '/assets/photos/aswathy-15.jpg',
+    expectedPath: 'public/assets/photos/aswathy-15.jpg',
     displayOrder: 15,
     chapterId: 'magical-playground',
     caption: 'Past midnight under warm marquee bulbs — proof the best laughs always happen after hours.',
@@ -332,8 +331,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-16',
-    imageSrc: '/api/media/photos/aswathy-16.jpg',
-    expectedPath: 'private-assets/photos/aswathy-16.jpg',
+    imageSrc: '/assets/photos/aswathy-16.jpg',
+    expectedPath: 'public/assets/photos/aswathy-16.jpg',
     displayOrder: 16,
     chapterId: 'magical-playground',
     caption: 'Festive colors, sparkling details, and pure celebration energy tucked right inside the treasure chest.',
@@ -349,8 +348,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   },
   {
     id: 'mem-17',
-    imageSrc: '/api/media/photos/aswathy-17.jpg',
-    expectedPath: 'private-assets/photos/aswathy-17.jpg',
+    imageSrc: '/assets/photos/aswathy-17.jpg',
+    expectedPath: 'public/assets/photos/aswathy-17.jpg',
     displayOrder: 17,
     chapterId: 'fireworks-overlook',
     caption: 'Classic cream and gold kasavu with an unmistakable joyful smile — here is to carrying this warmth into 2027.',
@@ -368,8 +367,8 @@ export const MEMORIES_CONFIG: MemoryItem[] = [
   // ── Closing Finale Photograph 18 (December 2026 → 2027) ──────────────────
   {
     id: 'mem-18',
-    imageSrc: '/api/media/photos/aswathy-18.jpg',
-    expectedPath: 'private-assets/photos/aswathy-18.jpg',
+    imageSrc: '/assets/photos/aswathy-18.jpg',
+    expectedPath: 'public/assets/photos/aswathy-18.jpg',
     displayOrder: 18,
     chapterId: 'fireworks-overlook',
     caption: 'Closing out December in crimson and holiday lights — Happy New Year 2027, Aswathy, here is to even brighter smiles ahead.',

@@ -10,8 +10,8 @@ interface AswathyCharacterProps {
 
 /**
  * Reusable 2.5D animated character component for Aswathy.
- * Uses the exact approved transparent cartoon image (`private-assets/characters/aswathy.png`)
- * served only to authenticated sessions without regenerating, cropping, stretching, or altering her likeness or clothing.
+ * Uses the exact approved transparent cartoon image (`public/assets/characters/aswathy.png`)
+ * without regenerating, cropping, stretching, or altering her likeness or clothing.
  */
 export function AswathyCharacter({
   runtime,
@@ -23,7 +23,7 @@ export function AswathyCharacter({
     <CharacterSprite25D
       id="aswathy"
       displayName="Aswathy"
-      imageSrc="/api/media/characters/aswathy.png"
+      imageSrc="/assets/characters/aswathy.png"
       runtime={runtime}
       targetHeightMeters={1.63}
       centerOffsetFractionX={0.021}

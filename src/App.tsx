@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { AssetManifestDrawer } from './components/AssetManifestDrawer';
 import { AudioControlButton } from './components/AudioControlButton';
 import { ChapterOneInvitation } from './components/ChapterOneInvitation';
@@ -13,12 +13,10 @@ import { ControlDock } from './components/ControlDock';
 import { FinaleHUD } from './components/FinaleHUD';
 import { FunZoneHUD } from './components/FunZoneHUD';
 import { LoadingScreen } from './components/LoadingScreen';
-import { PasswordGate } from './components/PasswordGate';
 import { PhotoReveal } from './components/PhotoReveal';
 import { TopBar } from './components/TopBar';
 import { WebGLFallback } from './components/WebGLFallback';
 import { WishingTreeHUD } from './components/WishingTreeHUD';
-import { audioManager } from './audio/AudioManager';
 import { experienceController } from './controller/ExperienceController';
 import { useFinaleState } from './controller/FinaleController';
 import { useFunZoneState } from './controller/FunZoneController';
@@ -27,21 +25,14 @@ import { useExperienceState, useMemoryRegistryState } from './controller/useExpe
 import { EXPERIENCE_CONFIG } from './data/experienceConfig';
 import { ExperienceCanvas } from './scene/ExperienceCanvas';
 
-interface AuthSessionState {
-  checked: boolean;
-  authenticated: boolean;
-  setupRequired: boolean;
-}
-
-function AuthenticatedExperience({ onLock }: { onLock: () => void }) {
+export default function App() {
   const state = useExperienceState();
   const memoryState = useMemoryRegistryState();
   const funZone = useFunZoneState();
   const wishingTree = useWishingTreeState();
   const finale = useFinaleState();
 
-  // Boot loading lifecycle ONLY after authentication succeeds so no private
-  // textures or photographs are requested before a valid session exists.
+  // Boot loading lifecycle once on mount
   useEffect(() => {
     experienceController.startBootstrap();
     return () => {
@@ -125,7 +116,6 @@ function AuthenticatedExperience({ onLock }: { onLock: () => void }) {
               revealedMemories={memoryState.revealedIds.length}
               totalMemories={memoryState.orderedIds.length}
               onReplay={() => experienceController.replayAdventure()}
-              onLock={onLock}
             />
           )}
 
@@ -193,91 +183,4 @@ function AuthenticatedExperience({ onLock }: { onLock: () => void }) {
       />
     </div>
   );
-}
-
-export default function App() {
-  const [auth, setAuth] = useState<AuthSessionState>({
-    checked: false,
-    authenticated: false,
-    setupRequired: false,
-  });
-
-  const checkSession = useCallback(async () => {
-    try {
-      const response = await fetch('/api/auth/session', {
-        method: 'GET',
-        credentials: 'same-origin',
-        headers: {
-          'X-Requested-With': 'fetch',
-        },
-        cache: 'no-store',
-      });
-      if (!response.ok) {
-        setAuth({ checked: true, authenticated: false, setupRequired: false });
-        return;
-      }
-      const data = (await response.json()) as {
-        authenticated?: boolean;
-        setupRequired?: boolean;
-      };
-      setAuth({
-        checked: true,
-        authenticated: Boolean(data.authenticated),
-        setupRequired: Boolean(data.setupRequired),
-      });
-    } catch {
-      setAuth({ checked: true, authenticated: false, setupRequired: false });
-    }
-  }, []);
-
-  useEffect(() => {
-    void checkSession();
-  }, [checkSession]);
-
-  const handleLock = useCallback(async () => {
-    audioManager.pause();
-    try {
-      await fetch('/api/auth/logout', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: {
-          'X-Requested-With': 'fetch',
-        },
-      });
-    } finally {
-      setAuth((prev) => ({
-        checked: true,
-        authenticated: false,
-        setupRequired: prev.setupRequired,
-      }));
-    }
-  }, []);
-
-  if (!auth.checked) {
-    return (
-      <div className="flex h-full w-full items-center justify-center bg-[#070d1c] text-[#f5efe4]">
-        <div className="flex flex-col items-center gap-3">
-          <div className="h-1 w-20 overflow-hidden rounded-full bg-[#f5efe4]/15">
-            <div className="h-full w-2/3 animate-pulse bg-[#f0b35e]" />
-          </div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#b3bdcf]/80">
-            Checking invitation
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!auth.authenticated) {
-    return (
-      <PasswordGate
-        setupRequired={auth.setupRequired}
-        onAuthenticated={() =>
-          setAuth({ checked: true, authenticated: true, setupRequired: false })
-        }
-      />
-    );
-  }
-
-  return <AuthenticatedExperience onLock={() => void handleLock()} />;
 }

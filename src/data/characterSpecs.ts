@@ -16,7 +16,7 @@ export const CHARACTER_SPEC_PROFILES: Record<CharacterId, CharacterSpecProfile> 
   sreejith: {
     id: 'sreejith',
     displayName: 'Sreejith',
-    referencePhotoUrl: '/api/media/characters/sreejith.png',
+    referencePhotoUrl: '/assets/characters/sreejith.png',
     photoStatus: 'reviewed',
     visualDirection:
       'Stylized modern animated feature-film proportions (~5.5–6 heads tall), warm subtle subsurface skin shading, expressive dark eyes, crisp silhouette readability against twilight lanterns.',
@@ -52,7 +52,7 @@ export const CHARACTER_SPEC_PROFILES: Record<CharacterId, CharacterSpecProfile> 
   aswathy: {
     id: 'aswathy',
     displayName: 'Aswathy',
-    referencePhotoUrl: '/api/media/characters/aswathy.png',
+    referencePhotoUrl: '/assets/characters/aswathy.png',
     photoStatus: 'reviewed',
     visualDirection:
       'Stylized modern animated feature-film proportions (~5.5 heads tall) matching Sreejith’s art direction, lively appealing eye proportions, soft natural bounce in hair and skirt silhouette during walks.',
@@ -189,7 +189,7 @@ export const CHARACTER_EXPORT_REQUIREMENTS = {
   requiredBones: [],
   coordinateConvention: 'Bottom-center grounded pivot on ground plane (y = 0), yaw-only camera facing.',
   expectedFiles: {
-    sreejith: 'private-assets/characters/sreejith.png',
-    aswathy: 'private-assets/characters/aswathy.png',
+    sreejith: 'public/assets/characters/sreejith.png',
+    aswathy: 'public/assets/characters/aswathy.png',
   },
 };

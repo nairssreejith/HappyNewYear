@@ -1,4 +1,4 @@
-import { Lock, RotateCcw, Sparkles } from 'lucide-react';
+import { RotateCcw, Sparkles } from 'lucide-react';
 import { EXPERIENCE_CONFIG } from '../data/experienceConfig';
 import { AudioControlButton } from './AudioControlButton';
 
@@ -8,7 +8,6 @@ interface TopBarProps {
   revealedMemories: number;
   totalMemories: number;
   onReplay: () => void;
-  onLock?: () => void;
   // Kept optional for compatibility with existing callers
   muted?: boolean;
   useFallback2D?: boolean;
@@ -30,7 +29,6 @@ export function TopBar({
   revealedMemories,
   totalMemories,
   onReplay,
-  onLock,
 }: TopBarProps) {
   const memPct =
     totalMemories > 0 ? Math.min(100, Math.round((revealedMemories / totalMemories) * 100)) : 0;
@@ -91,18 +89,6 @@ export function TopBar({
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
-
-        {onLock && (
-          <button
-            type="button"
-            onClick={onLock}
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-[#f5efe4]/12 bg-[#0b1120]/65 text-[#b3bdcf] transition-colors duration-150 hover:border-[#f0b35e]/50 hover:text-[#f6cf93] cursor-pointer"
-            aria-label="Lock private journey"
-            title="Lock journey"
-          >
-            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        )}
 
         <AudioControlButton compact />
       </div>
