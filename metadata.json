@@ -1,0 +1,6 @@
+{
+  "name": "A Little Journey Into 2027",
+  "description": "An interactive 3D New Year storytelling experience created by Sreejith for Aswathy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
